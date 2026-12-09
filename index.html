@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DriveMaster PRO</title>
+    <meta name="description" content="DriveMaster PRO - Haydovchilik guvohnomasi imtihoniga tayyorgarlik platformasi" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-box">
+          <div class="brand-mark">D</div>
+          <div>
+            <h1>DriveMaster</h1>
+            <p>PRO</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Asosiy navigatsiya">
+          <button class="nav-item active" data-route="dashboard" type="button">
+            <span class="nav-icon"><i data-lucide="layout-grid"></i></span>
+            <span>Bosh sahifa</span>
+          </button>
+          <button class="nav-item" data-route="rules" type="button">
+            <span class="nav-icon"><i data-lucide="book-open"></i></span>
+            <span>Yo‘l qoidalari</span>
+          </button>
+          <button class="nav-item" data-route="signs" type="button">
+            <span class="nav-icon"><i data-lucide="traffic-cone"></i></span>
+            <span>Yo‘l belgilar</span>
+          </button>
+          <button class="nav-item" data-route="tests" type="button">
+            <span class="nav-icon"><i data-lucide="clipboard-check"></i></span>
+            <span>Test ishlash</span>
+          </button>
+          <button class="nav-item" data-route="simulator" type="button">
+            <span class="nav-icon"><i data-lucide="car"></i></span>
+            <span>Mashina simulatori</span>
+          </button>
+          <button class="nav-item" data-route="exam" type="button">
+            <span class="nav-icon"><i data-lucide="timer-reset"></i></span>
+            <span>Imtihon</span>
+          </button>
+          <button class="nav-item" data-route="videos" type="button">
+            <span class="nav-icon"><i data-lucide="play-circle"></i></span>
+            <span>Video darslar</span>
+          </button>
+          <button class="nav-item" data-route="errors" type="button">
+            <span class="nav-icon"><i data-lucide="alert-triangle"></i></span>
+            <span>Xatolar</span>
+          </button>
+          <button class="nav-item" data-route="results" type="button">
+            <span class="nav-icon"><i data-lucide="bar-chart-3"></i></span>
+            <span>Natijalar</span>
+          </button>
+          <button class="nav-item" data-route="profile" type="button">
+            <span class="nav-icon"><i data-lucide="user-circle"></i></span>
+            <span>Profil</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="mini-stat">
+            <span>Streak</span>
+            <strong id="sidebarStreak">7 kun</strong>
+          </div>
+          <div class="mini-stat">
+            <span>Kunlik maqsad</span>
+            <strong id="sidebarGoal">15/20</strong>
+          </div>
+        </div>
+      </aside>
+
+      <div class="main-panel">
+        <header class="topbar">
+          <div class="mobile-menu-toggle">
+            <button id="mobileMenuBtn" type="button" aria-label="Mobil menyu">
+              <i data-lucide="menu"></i>
+            </button>
+          </div>
+
+          <div class="search-wrap">
+            <i data-lucide="search"></i>
+            <input id="globalSearch" type="search" placeholder="Qidiruv qiling..." />
+          </div>
+
+          <div class="topbar-actions">
+            <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Tema o‘zgartirish">
+              <i data-lucide="moon"></i>
+            </button>
+            <button class="icon-btn" type="button" aria-label="Bildirishnomalar">
+              <i data-lucide="bell"></i>
+            </button>
+            <button id="exportJsonBtn" class="primary-btn small" type="button">JSON export</button>
+            <div class="user-chip">
+              <div class="avatar">B</div>
+              <div>
+                <strong id="headerUserName">Behruz</strong>
+                <small>Student</small>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="content-area">
+          <section id="dashboard" class="route-section active">
+            <div class="page-header">
+              <div>
+                <p class="eyebrow">Xush kelibsiz</p>
+                <h2 id="dashboardGreeting">Salom, Behruz!</h2>
+              </div>
+              <button class="primary-btn" type="button" data-route="tests">Davom ettirish</button>
+            </div>
+
+            <div class="cards-grid metrics-grid" id="dashboardMetrics"></div>
+
+            <div class="panel-grid two-col">
+              <div class="panel">
+                <div class="panel-header">
+                  <h3>Haftalik statistika</h3>
+                  <span class="badge success">+12%</span>
+                </div>
+                <canvas id="weeklyChart"></canvas>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <h3>Kunlik maqsad</h3>
+                  <span class="badge info">20 savol</span>
+                </div>
+                <div class="goal-box">
+                  <div class="goal-ring">
+                    <svg viewBox="0 0 120 120" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#7c5cfc"></stop>
+                          <stop offset="100%" stop-color="#00d4ff"></stop>
+                        </linearGradient>
+                      </defs>
+                      <circle class="ring-bg" cx="60" cy="60" r="46"></circle>
+                      <circle class="ring-progress" cx="60" cy="60" r="46" style="stroke: url(#ringGradient);"></circle>
+                    </svg>
+                    <div class="goal-ring-text">76%</div>
+                  </div>
+                  <div class="goal-meta">
+                    <p>Bugungi maqsad: <strong id="dailyGoalText">15/20</strong></p>
+                    <button class="secondary-btn" type="button" id="incrementGoalBtn">Maqsadni oshirish</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Oxirgi testlar</h3>
+                <button class="text-btn" type="button" data-route="results">Barchasini ko‘rish</button>
+              </div>
+              <div id="recentTestsList" class="list-stack"></div>
+            </div>
+          </section>
+
+          <section id="rules" class="route-section">
+            <div class="page-header">
+              <div>
+                <p class="eyebrow">Ta’lim</p>
+                <h2>Yo‘l qoidalari</h2>
+              </div>
+            </div>
+            <div id="rulesContainer" class="card-grid"></div>
+          </section>
+
+          <section id="signs" class="route-section">
+            <div class="page-header">
+              <div>
+                <p class="eyebrow">Belgilar</p>
+                <h2>Yo‘l belgilar</h2>
+              </div>
+            </div>
+            <div class="toolbar">
+              <select id="signCategoryFilter">
+                <option value="all">Barcha toifalar</option>
+                <option value="warning">Ogohlantiruvchi</option>
+                <option value="priority">Imtiyoz</option>
+                <option value="prohibitive">Taqiqlovchi</option>
+                <option value="mandatory">Buyuruvchi</option>
+                <option value="info">Axborot</option>
+                <option value="service">Servis</option>
+              </select>
+              <input id="signSearch" type="search" placeholder="Belgi qidiring..." />
+            </div>
+            <div id="signsContainer" class="card-grid"></div>
+          </section>
+
+          <section id="tests" class="route-section">
+            <div class="page-header">
+              <div>
+                <p class="eyebrow">Mavzu bo‘yicha</p>
+                <h2>Test ishlash</h2>
+              </div>
+              <div class="inline-actions">
+                <select id="testCategorySelect">
+                  <option value="all">Aralash</option>
+                  <option value="general">Umumiy qoidalar</option>
+                  <option value="responsibility">Haydovchi majburiyatlari</option>
+                  <option value="signs">Yo‘l belgilar</option>
+                  <option value="speed">Tezlik cheklovlari</option>
+                </select>
+                <button id="startQuizBtn" class="primary-btn" type="button">Testni boshlash</button>
+              </div>
+            </div>
+
+            <div id="quizContainer" class="exam-shell"></div>
+          </section>
+
+          <section id="simulator" class="route-section">
+            <div class="page-header">
+              <div>
+                <p class="eyebrow">Amaliy mashg‘ulot</p>
+                <h2>Mashina haydash simulatori</h2>
+              </div>
+              <button id="startDrivingBtn" class="primary-btn" type="button">Boshlash</button>
+            </div>
+
+            <div class="simulator-panel">
+              <div class="simulator-canvas-wrap">
+                <canvas id="drivingCanvas" width="360" height="540" aria-label="Mashina haydash simulatori"></canvas>
+              </div>
+
+              <div class="simulator-side">
+                <div class="simulator-stat">
+                  <span>Ball</span>
+                  <strong id="driveScore">0</strong>
+                </div>
+                <div class="simulator-stat">
+                  <span>Tezlik</span>
+                  <strong id="driveSpeed">0 km/h</strong>
+                </div>
+                <div class="simulator-stat">
+                  <span>Holat</span>
+                  <strong id="driveStatus">Tayyor</strong>
+                </div>
+                <div class="simulator-stat">
+                  <span>Svetofor</span>
+                  <strong id="driveLight">Yashil</strong>
+                </div>
+                <div class="simulator-stat">
+                  <span>Burilish</span>
+                  <strong id="driveTurnRule">To‘g‘ri</strong>
+                </div>
+                <div class="simulator-hint">
+                  <p>Yurish uchun: ⇦ ⇨ yoki A D</p>
+                  <p>Tezlashtirish: ⇧ yoki W</p>
+                  <p>Sekinlash: ⇩ yoki S</p>
+                  <p>Qoidaga rioya qiling: chap/ongga burilish</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="exam" class="route-section">
+            <div class="page-header">
+              <div>
+                <p class="eyebrow">Haqiqiy imtihon</p>
+                <h2>Imtihon rejimi</h2>
+              </div>
+            </div>
+            <div class="exam-panel">
+              <div class="exam-config">
+                <label>
+                  Savollar soni
+                  <select id="examQuestionCount">
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                    <option value="30">30</option>
+                    <option value="40">40</option>
+                  </select>
+                </label>
+                <label>
+                  Vaqt
+                  <select id="examDuration">
+                    <option value="300">5 daqiqa</option>
+                    <option value="600">10 daqiqa</option>
+                    <option value="900">15 daqiqa</option>
+                  </select>
+                </label>
+                <button id="startExamBtn" class="primary-btn" type="button">Imtihonni boshlash</button>
+              </div>
+              <div id="examContainer" class="exam-shell"></div>
+            </div>
+          </section>
+
+          <section id="videos" class="route-section">
+            <div class="page-header">
+              <div>
+                <p class="eyebrow">Video ta’lim</p>
+                <h2>Video darslar</h2>
+              </div>
+            </div>
+            <div class="toolbar">
+              <select id="videoCategoryFilter">
+                <option value="all">Barcha</option>
+                <option value="rules">Qoidalar</option>
+                <option value="signs">Belgilar</option>
+                <option value="exam">Imtihon</option>
+              </select>
+              <input id="videoSearch" type="search" placeholder="Video qidiring..." />
+            </div>
+            <div id="videosContainer" class="video-grid"></div>
+          </section>
+
+          <section id="errors" class="route-section">
+            <div class="page-header">
+              <div>
+                <p class="eyebrow">Tahlil</p>
+                <h2>Xatolar tahlili</h2>
+              </div>
+            </div>
+            <div id="errorsContainer" class="list-stack"></div>
+          </section>
+
+          <section id="results" class="route-section">
+            <div class="page-header">
+              <div>
+                <p class="eyebrow">Statistika</p>
+                <h2>Natijalar</h2>
+              </div>
+            </div>
+            <div class="cards-grid metrics-grid" id="resultsMetrics"></div>
+            <div class="panel-grid two-col">
+              <div class="panel">
+                <div class="panel-header">
+                  <h3>Oylik progress</h3>
+                </div>
+                <canvas id="monthlyChart"></canvas>
+              </div>
+              <div class="panel">
+                <div class="panel-header">
+                  <h3>Eng ko‘p xato qilinayotgan mavzular</h3>
+                </div>
+                <div id="mistakeTopics" class="list-stack compact"></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Testlar tarixi</h3>
+              </div>
+              <div id="historyList" class="list-stack"></div>
+            </div>
+          </section>
+
+          <section id="profile" class="route-section">
+            <div class="page-header">
+              <div>
+                <p class="eyebrow">Shaxsiy sahifa</p>
+                <h2>Profil</h2>
+              </div>
+            </div>
+            <div class="profile-panel">
+              <div class="profile-card">
+                <div class="profile-avatar">B</div>
+                <div class="profile-meta">
+                  <h3 id="profileName">Behruz Bahromov</h3>
+                  <p id="profileGoal">O‘qish maqsadi: Imtihon uchun tayyorgarlik</p>
+                </div>
+              </div>
+              <form id="profileForm" class="profile-form">
+                <label>
+                  Ism va familiya
+                  <input id="profileFullName" type="text" placeholder="Ism familiya" />
+                </label>
+                <label>
+                  O‘qish maqsadi
+                  <input id="profileStudyGoal" type="text" placeholder="Maqsad" />
+                </label>
+                <label>
+                  Profil rasmi (URL)
+                  <input id="profileAvatarUrl" type="url" placeholder="https://..." />
+                </label>
+                <div class="inline-actions form-actions">
+                  <button class="primary-btn" type="submit">Saqlash</button>
+                  <button id="clearStorageBtn" class="secondary-btn" type="button">Ma'lumotlarni tozalash</button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+    <div id="modalRoot"></div>
+
+    <div class="mobile-bottom-nav">
+      <button class="mobile-nav-item active" data-route="dashboard" type="button"><i data-lucide="layout-grid"></i><span>Bosh sahifa</span></button>
+      <button class="mobile-nav-item" data-route="tests" type="button"><i data-lucide="clipboard-check"></i><span>Test</span></button>
+      <button class="mobile-nav-item" data-route="simulator" type="button"><i data-lucide="car"></i><span>Drive</span></button>
+      <button class="mobile-nav-item" data-route="videos" type="button"><i data-lucide="play-circle"></i><span>Video</span></button>
+      <button class="mobile-nav-item" data-route="profile" type="button"><i data-lucide="user-circle"></i><span>Profil</span></button>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
